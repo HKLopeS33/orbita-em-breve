@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbita — Em Breve</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a12;
+      --bg2: #111120;
+      --purple: #c026d3;
+      --pink: #ec4899;
+      --teal: #06b6d4;
+      --amber: #f59e0b;
+      --white: #f1f0ff;
+      --muted: #8b8aad;
+      --card-bg: #14131f;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Ambient background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(192,38,211,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 80%, rgba(6,182,212,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 25% at 80% 60%, rgba(245,158,11,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Stars ── */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: var(--op, 0.6); }
+    }
+
+    /* ── Layout ── */
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 900px;
+      padding: 64px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ── Logo ── */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .logo-icon {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .planet {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #e879f9, #9333ea 60%, #4c1d95);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 20px rgba(192,38,211,0.5);
+    }
+
+    .ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      border-style: solid;
+      border-color: transparent;
+    }
+    .ring-1 {
+      width: 56px;
+      height: 20px;
+      margin-top: -10px;
+      margin-left: -28px;
+      border-width: 2.5px;
+      border-color: #ec4899 transparent #ec4899 transparent;
+      transform: rotate(-30deg);
+      animation: spin1 6s linear infinite;
+    }
+    .ring-2 {
+      width: 52px;
+      height: 18px;
+      margin-top: -9px;
+      margin-left: -26px;
+      border-width: 1.5px;
+      border-color: transparent #06b6d4 transparent #06b6d4;
+      transform: rotate(40deg);
+      animation: spin2 9s linear infinite;
+    }
+    @keyframes spin1 { to { transform: rotate(330deg); } }
+    @keyframes spin2 { to { transform: rotate(-320deg); } }
+
+    .logo-text {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: 0.12em;
+      background: linear-gradient(90deg, #f0e8ff 30%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+    }
+
+    /* ── Headline ── */
+    .headline {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .headline h1 {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+    .headline h1 .em { color: var(--white); }
+    .headline h1 .breve { color: #ec4899; }
+
+    .tagline {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #7c3aed, transparent);
+      margin: 32px 0 40px;
+      border-radius: 1px;
+    }
+
+    /* ── Grid ── */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.05);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* coloured border glow per card */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: var(--c-border);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* corner dot */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c-dot);
+      box-shadow: 0 0 8px var(--c-dot);
+    }
+
+    .card-beauty  { --c-border: linear-gradient(135deg,#ec4899,transparent 60%); --c-dot: #ec4899; }
+    .card-rest    { --c-border: linear-gradient(135deg,#f59e0b,transparent 60%); --c-dot: #f59e0b; }
+    .card-sec     { --c-border: linear-gradient(135deg,#06b6d4,transparent 60%); --c-dot: #06b6d4; }
+    .card-del     { --c-border: linear-gradient(135deg,#f97316,transparent 60%); --c-dot: #f97316; }
+
+    .icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.35rem;
+    }
+
+    .card-beauty  .icon-wrap { background: rgba(236,72,153,0.15); color: #ec4899; }
+    .card-rest    .icon-wrap { background: rgba(245,158,11,0.15);  color: #f59e0b; }
+    .card-sec     .icon-wrap { background: rgba(6,182,212,0.12);   color: #06b6d4; }
+    .card-del     .icon-wrap { background: rgba(249,115,22,0.15);  color: #f97316; }
+
+    .card-info strong {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .card-info span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── Contact ── */
+    .contact {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+    .contact-btn:hover { transform: translateY(-2px); }
+    .btn-ig {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #f77737);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(253,29,29,0.3);
+    }
+    .btn-ig:hover { box-shadow: 0 6px 28px rgba(253,29,29,0.45); }
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    }
+    .btn-wa:hover { box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 24px 0 32px;
+      color: #4b4a6a;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <main>
+    <!-- Logo -->
+    <div class="logo">
+      <div class="logo-icon">
+        <div class="planet"></div>
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+      </div>
+      <span class="logo-text">Orbita</span>
+    </div>
+
+    <!-- Headline -->
+    <div class="headline">
+      <h1><span class="em">EM </span><span class="breve">BREVE</span></h1>
+      <p class="tagline">Um universo de marcas chegando em breve.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Contact -->
+    <div class="contact">
+      <a class="contact-btn btn-ig" href="https://instagram.com/herick.lopes.3" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        @herick.lopes.3
+      </a>
+      <a class="contact-btn btn-wa" href="https://wa.me/5587999710850" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.533 5.854L.057 23.215a.75.75 0 0 0 .916.932l5.503-1.431A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 0 1-4.95-1.348l-.355-.212-3.668.954.98-3.564-.232-.368A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        +55 87 99971-0850
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card card-beauty">
+        <div class="icon-wrap">✦</div>
+        <div class="card-info">
+          <strong>Orbita Beauty</strong>
+          <span>Beleza que orbita você</span>
+        </div>
+      </div>
+
+      <div class="card card-rest">
+        <div class="icon-wrap">✕</div>
+        <div class="card-info">
+          <strong>Orbita Restaurantes</strong>
+          <span>Sabor em cada órbita</span>
+        </div>
+      </div>
+
+      <div class="card card-sec">
+        <div class="icon-wrap">⬡</div>
+        <div class="card-info">
+          <strong>Orbita Security</strong>
+          <span>Segurança no seu mundo</span>
+        </div>
+      </div>
+
+      <div class="card card-del">
+        <div class="icon-wrap">⊡</div>
+        <div class="card-info">
+          <strong>Orbita Delivery</strong>
+          <span>Entrega que não para</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 Orbita. Todos os direitos reservados.</footer>
+
+  <script>
+    // Generate stars
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2 + 0.5;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random()*100}%;
+        left:${Math.random()*100}%;
+        --dur:${(Math.random()*4+2).toFixed(1)}s;
+        --op:${(Math.random()*0.5+0.2).toFixed(2)};
+        animation-delay:${(Math.random()*5).toFixed(1)}s;
+      `;
+      container.appendChild(s);
+    }
+  </script>
+</body>
+</html>
